@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "sky254-electronics",
+  "compatibility_date": "2026-11-01",
+  // no_handle_cross_request_promise_resolution: Next shares cached promises between requests, and
+  // with this rule on, shop pages lost their product lists ("promise was created by a request that
+  // has since ended").
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "no_handle_cross_request_promise_resolution"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "sky254electronics.co.ke", "custom_domain": true },
+    { "pattern": "www.sky254electronics.co.ke", "custom_domain": true }
+  ],
+  "services": [
+    // The worker calls itself to revalidate pages in the background. Must match "name".
+    { "binding": "WORKER_SELF_REFERENCE", "service": "sky254-electronics" }
+  ],
+  "kv_namespaces": [
+    // KV namespace "sky254-next-cache": pages and "use cache" data.
+    { "binding": "NEXT_INC_CACHE_KV", "id": "26960601e3e048c1b97186e237f7f02c" }
+  ],
+  "d1_databases": [
+    // D1 database "sky254-tag-cache": when each cache tag was last revalidated.
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "sky254-tag-cache", "database_id": "b16dcb68-b260-4eea-b2e1-e88f291a1739" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
+  },
+  "migrations": [
+    // SQLite-backed Durable Objects are available on the free plan.
+    { "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }
+  ]
+}

@@ -22,12 +22,10 @@ import { Markdown } from "@tiptap/markdown";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useRef, useState, type ComponentType, type FormEvent, type ReactNode, type SVGProps } from "react";
+import { EDITOR_CONTENT_CLASS } from "@/components/admin/editor-class";
 import { buttonClass } from "@/components/admin/ui";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
-
-/** The class on the editable area. The guide beside the editor finds headings inside it. */
-export const EDITOR_CONTENT_CLASS = "legal-editor-content";
 
 // The page already has its title, so a pasted h1 becomes a heading and anything smaller than
 // h3 becomes a subheading: nothing pasted is lost or turned into plain text.

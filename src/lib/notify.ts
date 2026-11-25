@@ -90,12 +90,12 @@ async function shopDetails() {
   try {
     const { data } = await createAdminClient()
       .from("shop_settings")
-      .select("phone, mpesa_till, mpesa_paybill, mpesa_paybill_account, mpesa_phone")
+      .select("phone, mpesa_till, mpesa_agent, mpesa_agent_store, mpesa_phone")
       .eq("id", 1)
       .maybeSingle();
     return {
       phone: (data?.phone as string | null)?.trim() || site.phone,
-      payTo: mpesaPayTo({ mpesaTill: data?.mpesa_till ?? null, mpesaPaybill: data?.mpesa_paybill ?? null, mpesaPaybillAccount: data?.mpesa_paybill_account ?? null, mpesaPhone: data?.mpesa_phone ?? null }),
+      payTo: mpesaPayTo({ mpesaTill: data?.mpesa_till ?? null, mpesaAgent: data?.mpesa_agent ?? null, mpesaAgentStore: data?.mpesa_agent_store ?? null, mpesaPhone: data?.mpesa_phone ?? null }),
     };
   } catch {
     return { phone: site.phone, payTo: mpesaPayTo(null) };

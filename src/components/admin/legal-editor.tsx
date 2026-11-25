@@ -12,13 +12,20 @@ import {
   ExclamationTriangleIcon,
   QueueListIcon,
 } from "@heroicons/react/24/outline";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { saveLegalPage } from "@/app/admin/legal-actions";
 import { ConfirmDialog } from "@/components/admin/dialogs";
-import { EDITOR_CONTENT_CLASS, RichTextEditor } from "@/components/admin/rich-text-editor";
+import { EDITOR_CONTENT_CLASS } from "@/components/admin/editor-class";
 import { buttonClass } from "@/components/admin/ui";
+
+// The editor (TipTap) only runs in the browser, which keeps it out of the server bundle.
+const RichTextEditor = dynamic(() => import("@/components/admin/rich-text-editor").then((m) => m.RichTextEditor), {
+  ssr: false,
+  loading: () => <div className="min-h-96 animate-pulse rounded-[20px] border border-adm-line bg-white" />,
+});
 import { headings } from "@/components/rich-text";
 import type { LegalSlug } from "@/lib/site-pages";
 

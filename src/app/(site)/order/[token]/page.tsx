@@ -150,7 +150,7 @@ async function OrderDetails({ params }: { params: Params }) {
               <>
                 {payMethod === "online" && <p className="text-body">Online card payment isn&apos;t switched on yet, so please pay by M-Pesa.</p>}
                 <p>
-                  Pay <strong className="font-medium">{formatKes(order.total_kes)}</strong> by M-Pesa{[payTo.till, payTo.paybill, payTo.phone].filter(Boolean).length > 1 ? ", using any one of these" : ""}:
+                  Pay <strong className="font-medium">{formatKes(order.total_kes)}</strong> by M-Pesa{[payTo.till, payTo.agent, payTo.phone].filter(Boolean).length > 1 ? ", using any one of these" : ""}:
                 </p>
                 <ul className="flex flex-col gap-3">
                   {payTo.till && (
@@ -159,10 +159,10 @@ async function OrderDetails({ params }: { params: Params }) {
                       <span className="text-body">M-Pesa, then <em>Lipa na M-Pesa</em>, <em>Buy Goods and Services</em>. Till number <strong className="font-medium text-text">{payTo.till}</strong>.</span>
                     </li>
                   )}
-                  {payTo.paybill && (
+                  {payTo.agent && (
                     <li className="bg-white p-3.5">
-                      <strong className="block font-medium">Paybill</strong>
-                      <span className="text-body">M-Pesa, then <em>Lipa na M-Pesa</em>, <em>Paybill</em>. Business number <strong className="font-medium text-text">{payTo.paybill}</strong>{payTo.account && <>, account number <strong className="font-medium text-text">{payTo.account}</strong></>}.</span>
+                      <strong className="block font-medium">M-Pesa agent</strong>
+                      <span className="text-body">M-Pesa, then <em>Withdraw Cash</em>, <em>From Agent</em>. Agent number <strong className="font-medium text-text">{payTo.agent.number}</strong>, store number <strong className="font-medium text-text">{payTo.agent.store}</strong>.</span>
                     </li>
                   )}
                   {payTo.phone && (

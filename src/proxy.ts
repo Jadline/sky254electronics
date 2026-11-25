@@ -16,8 +16,9 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Kill switch: set SITE_SUSPENDED=true in the host's environment variables.
-  // /pesapal-ipn stays open so payment notifications for existing orders aren't lost.
-  if (process.env.SITE_SUSPENDED === "true" && !pathname.startsWith("/pesapal-ipn")) {
+  // Pesapal's routes stay open (/pesapal/ipn, /pesapal/return and the old /pesapal-ipn) so
+  // payment notifications for existing orders aren't lost.
+  if (process.env.SITE_SUSPENDED === "true" && !pathname.startsWith("/pesapal")) {
     return new NextResponse(SUSPENDED_PAGE, {
       status: 503,
       headers: {

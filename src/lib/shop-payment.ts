@@ -6,16 +6,17 @@ import type { ShopSettings } from "@/lib/settings";
 const digits = (value: string | null | undefined) => (value ?? "").replace(/\D/g, "") || null;
 
 /**
- * Where customers send M-Pesa: the till, paybill and phone number set under Shop settings. Anything
- * left empty there falls back to SHOP_MPESA_TILL / SHOP_MPESA_PAYBILL / SHOP_MPESA_PHONE.
- * Null until at least one is set.
+ * Where customers send M-Pesa: the till, M-Pesa agent and phone number set under Shop settings. Anything
+ * left empty there falls back to SHOP_MPESA_TILL / SHOP_MPESA_AGENT + SHOP_MPESA_AGENT_STORE / SHOP_MPESA_PHONE.
+ * The agent only shows when both its numbers are known. Null until at least one way is set.
  */
-export function mpesaPayTo(settings: Pick<ShopSettings, "mpesaTill" | "mpesaPaybill" | "mpesaPaybillAccount" | "mpesaPhone"> | null): MpesaPayTo {
+export function mpesaPayTo(settings: Pick<ShopSettings, "mpesaTill" | "mpesaAgent" | "mpesaAgentStore" | "mpesaPhone"> | null): MpesaPayTo {
   const till = digits(settings?.mpesaTill) ?? digits(process.env.SHOP_MPESA_TILL);
-  const paybill = digits(settings?.mpesaPaybill) ?? digits(process.env.SHOP_MPESA_PAYBILL);
-  const account = settings?.mpesaPaybillAccount?.trim() || process.env.SHOP_MPESA_PAYBILL_ACCOUNT?.trim() || null;
+  const agentNumber = digits(settings?.mpesaAgent) ?? digits(process.env.SHOP_MPESA_AGENT);
+  const agentStore = digits(settings?.mpesaAgentStore) ?? digits(process.env.SHOP_MPESA_AGENT_STORE);
+  const agent = agentNumber && agentStore ? { number: agentNumber, store: agentStore } : null;
   const phone = settings?.mpesaPhone?.trim() || process.env.SHOP_MPESA_PHONE?.trim() || null;
-  return till || paybill || phone ? { till, paybill, account, phone } : null;
+  return till || agent || phone ? { till, agent, phone } : null;
 }
 
 /** "We'll call you within N minutes", from SHOP_CONFIRM_MINUTES (default 15). */

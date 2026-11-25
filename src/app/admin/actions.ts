@@ -609,10 +609,13 @@ export async function saveShopSettings(_: FormState, form: FormData): Promise<Fo
 
   const till = optional(form, "mpesa_till")?.replace(/\s/g, "") ?? null;
   if (till && !/^\d{5,8}$/.test(till)) return { error: "The Till number should be 5 to 8 digits." };
-  const paybill = optional(form, "mpesa_paybill")?.replace(/\s/g, "") ?? null;
-  if (paybill && !/^\d{5,8}$/.test(paybill)) return { error: "The Paybill number should be 5 to 8 digits." };
-  const paybillAccount = optional(form, "mpesa_paybill_account");
-  if (paybillAccount && !paybill) return { error: "Enter the Paybill business number that this account number belongs to." };
+  // An M-Pesa agent needs both numbers: customers enter the agent number, then the store number.
+  const agent = optional(form, "mpesa_agent")?.replace(/\s/g, "") ?? null;
+  if (agent && !/^\d{4,8}$/.test(agent)) return { error: "The agent number should be 4 to 8 digits." };
+  const agentStore = optional(form, "mpesa_agent_store")?.replace(/\s/g, "") ?? null;
+  if (agentStore && !/^\d{4,8}$/.test(agentStore)) return { error: "The store number should be 4 to 8 digits." };
+  if (agent && !agentStore) return { error: "Enter the store number that goes with this agent number." };
+  if (agentStore && !agent) return { error: "Enter the agent number that goes with this store number." };
   const mpesaPhone = optional(form, "mpesa_phone");
   if (mpesaPhone && !normalisePhone(mpesaPhone)) return { error: "The Send Money number doesn't look right. Use a Kenyan number like 0712 345 678." };
 
@@ -632,8 +635,8 @@ export async function saveShopSettings(_: FormState, form: FormData): Promise<Fo
     .update({
       email,
       mpesa_till: till,
-      mpesa_paybill: paybill,
-      mpesa_paybill_account: paybillAccount,
+      mpesa_agent: agent,
+      mpesa_agent_store: agentStore,
       mpesa_phone: mpesaPhone,
       phone,
       whatsapp: whatsappRaw ? normalisePhone(whatsappRaw) : null,

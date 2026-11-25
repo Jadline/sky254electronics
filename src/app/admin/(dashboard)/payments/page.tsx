@@ -36,7 +36,7 @@ type CashOrder = {
   updated_at: string;
 };
 
-/** Pesapal payments, plus orders paid outside the site (M-Pesa till or paybill, cash, at the shop): everything the shop has been, or is still to be, paid. */
+/** Pesapal payments, plus orders paid outside the site (M-Pesa till, agent or Send Money, cash, at the shop): everything the shop has been, or is still to be, paid. */
 async function Payments({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const { supabase } = await requireAdmin();
@@ -106,7 +106,7 @@ async function Payments({ searchParams }: { searchParams: SearchParams }) {
 export default function PaymentsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <PageHeader title="Payments" description="Payments recorded on orders: M-Pesa till or paybill, cash and shop payments, plus Pesapal payments when it is switched on." />
+      <PageHeader title="Payments" description="Payments recorded on orders: M-Pesa, cash and shop payments, plus Pesapal payments when it is switched on." />
       <Suspense fallback={<Loading label="Loading payments…" />}>
         <Payments searchParams={searchParams} />
       </Suspense>

@@ -58,8 +58,8 @@ function Field({ label, hint, children, wide = false }: { label: string; hint?: 
 
 type Values = {
   mpesa_till: string;
-  mpesa_paybill: string;
-  mpesa_paybill_account: string;
+  mpesa_agent: string;
+  mpesa_agent_store: string;
   mpesa_phone: string;
   phone: string;
   whatsapp: string;
@@ -73,8 +73,8 @@ type Values = {
 
 const toValues = (row: SettingsRow): Values => ({
   mpesa_till: row.mpesa_till ?? "",
-  mpesa_paybill: row.mpesa_paybill ?? "",
-  mpesa_paybill_account: row.mpesa_paybill_account ?? "",
+  mpesa_agent: row.mpesa_agent ?? "",
+  mpesa_agent_store: row.mpesa_agent_store ?? "",
   mpesa_phone: row.mpesa_phone ?? "",
   phone: row.phone ?? "",
   whatsapp: row.whatsapp ?? "",
@@ -177,11 +177,11 @@ export function SettingsForm({ values: row }: { values: SettingsRow }) {
           <Field label="Buy Goods Till number" hint="Customers pay with Lipa na M-Pesa, Buy Goods.">
             <input inputMode="numeric" maxLength={8} placeholder="e.g. 5123456" {...text("mpesa_till")} />
           </Field>
-          <Field label="Paybill business number">
-            <input inputMode="numeric" maxLength={8} placeholder="e.g. 400200" {...text("mpesa_paybill")} />
+          <Field label="M-Pesa agent number" hint="Customers pay with Withdraw Cash, From Agent.">
+            <input inputMode="numeric" maxLength={8} placeholder="e.g. 123456" {...text("mpesa_agent")} />
           </Field>
-          <Field label="Paybill account number" hint="What customers enter as the account with your paybill.">
-            <input maxLength={40} placeholder="e.g. Sky254" {...text("mpesa_paybill_account")} />
+          <Field label="Agent store number" hint="Goes with the agent number: fill in both, or neither.">
+            <input inputMode="numeric" maxLength={8} placeholder="e.g. 654321" {...text("mpesa_agent_store")} />
           </Field>
           <Field label="Send Money phone number" hint="For customers who send money to a phone number.">
             <input type="tel" maxLength={30} placeholder="e.g. 0712 345 678" {...text("mpesa_phone")} />

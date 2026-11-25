@@ -22,7 +22,7 @@ const INLINE_FIELDS = ["name", "phone", "email", "address", "payment"];
 function paymentDetail(method: PaymentChoice, payment: PaymentInfo) {
   if (method === "mpesa") {
     return describePayTo(payment.payTo)
-      ? "Pay straight after you place your order. The till, paybill or number to pay is on the next page."
+      ? "Pay straight after you place your order. The till, agent or number to pay is on the next page."
       : "Pay straight after you place your order. We'll show you how on the next page.";
   }
   if (method === "cash") return "Pay our rider in cash or by M-Pesa when your order arrives. Only when we deliver with our own rider.";

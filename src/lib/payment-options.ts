@@ -44,15 +44,18 @@ export function paymentShort(method: string, deliveryMethod: string) {
   return PAYMENT_CHOICES[method as PaymentChoice]?.short ?? method;
 }
 
-/** Where the shop receives M-Pesa payments. Any of the three can be set, or all of them; null if none. */
-export type MpesaPayTo = { till: string | null; paybill: string | null; account: string | null; phone: string | null } | null;
+/**
+ * Where the shop receives M-Pesa payments. Any of the three can be set, or all of them; null if none.
+ * `agent` is an M-Pesa agent, paid through Withdraw Cash: its agent number and store number always go together.
+ */
+export type MpesaPayTo = { till: string | null; agent: { number: string; store: string } | null; phone: string | null } | null;
 
-/** "Buy Goods Till number 123456, or Paybill 123456 (account number X), or Send Money to 0712 345 678". */
+/** "Buy Goods Till number 123456, or M-Pesa agent number 123456 (store number 654321), or Send Money to 0712 345 678". */
 export function describePayTo(payTo: MpesaPayTo) {
   if (!payTo) return null;
   const ways = [
     payTo.till && `Buy Goods Till number ${payTo.till}`,
-    payTo.paybill && `Paybill ${payTo.paybill}${payTo.account ? ` (account number ${payTo.account})` : ""}`,
+    payTo.agent && `M-Pesa agent number ${payTo.agent.number} (store number ${payTo.agent.store})`,
     payTo.phone && `Send Money to ${payTo.phone}`,
   ].filter(Boolean);
   return ways.length ? ways.join(", or ") : null;
