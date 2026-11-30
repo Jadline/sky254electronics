@@ -36,6 +36,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${rubik.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         {children}
+        {/*
+          Google Consent Mode defaults: everything denied until the visitor accepts on the CookieYes
+          banner, which then updates it. It must run before CookieYes and the Google tag (scripts with
+          beforeInteractive run in the order they appear here). With "Allow Google tags to fire before
+          consent" on in CookieYes, the Google tag still loads, but sets no cookies until consent, which
+          lets Google detect it and model conversions. CookieYes reports "Default consent not set" without this.
+        */}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;` +
+            `gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",functionality_storage:"denied",personalization_storage:"denied",security_storage:"granted",wait_for_update:2000});` +
+            `gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);`}
+        </Script>
         {/* CookieYes consent banner. It loads before the analytics tags so it can hold them back until the visitor agrees. */}
         <Script
           id="cookieyes"
